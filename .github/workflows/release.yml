@@ -114,16 +114,12 @@ jobs:
         shell: powershell
         run: ./scripts/build.ps1
 
-      - name: Upload validated candidate for non-publishing run only
+      - name: Report validation-only result without storing build files
         if: ${{ !inputs.publish }}
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
-        with:
-          name: stow-${{ inputs.channel }}-${{ env.STOW_RELEASE_VERSION }}
-          path: |
-            dist-stow/
-            artifacts/package-metadata-release/
-          if-no-files-found: error
-          retention-days: 3
+        shell: powershell
+        run: |
+          'Validation-only run: no downloadable build retained. Select publish to create a GitHub Release.' | Add-Content -Path $env:GITHUB_STEP_SUMMARY
+          Get-Content ./dist-stow/SHA256SUMS.txt | Add-Content -Path $env:GITHUB_STEP_SUMMARY
 
       - name: Package validated metadata candidate for Release
         if: inputs.publish

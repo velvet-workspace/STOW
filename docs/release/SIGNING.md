@@ -50,6 +50,6 @@ The manual `STOW Release Gate` workflow expects two repository secrets:
 - `STOW_SIGNING_PFX_BASE64` — the code-signing PFX encoded as Base64.
 - `STOW_SIGNING_PFX_PASSWORD` — the PFX password.
 
-The workflow imports the certificate only into the ephemeral runner's `CurrentUser\My` store, records its thumbprint through `GITHUB_ENV`, deletes the temporary PFX file, builds with `build-stow.ps1 -Sign`, verifies both Authenticode signatures, then stores the validated package as a three-day workflow artifact only when publication is disabled. When explicitly publishing, the validated package and a separately checksummed package-manager metadata candidate go directly into the GitHub Release without a duplicate Actions upload.
+The workflow imports the certificate only into the ephemeral runner's `CurrentUser\My` store, records its thumbprint through `GITHUB_ENV`, deletes the temporary PFX file, builds with `build-stow.ps1 -Sign`, verifies both Authenticode signatures, then reports checksums in the job summary without retaining a downloadable package when publication is disabled. When explicitly publishing, the validated package and a separately checksummed package-manager metadata candidate go directly into the GitHub Release without a duplicate Actions upload.
 
 The imported certificate is removed from the runner in an `always()` cleanup step. GitHub Release publication remains disabled; the workflow produces a signed release candidate only.
