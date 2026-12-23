@@ -10,9 +10,6 @@ jobs:
       group: velvet-public-isolated
       labels: vf-public-windows-x64-stow
     timeout-minutes: 20
-    env:
-      DOTNET_INSTALL_DIR: ${{ runner.temp }}/dotnet
-      RUNNER_TOOL_CACHE: ${{ runner.temp }}/toolcache
     steps:
       - name: Verify unprivileged runner
         shell: powershell
@@ -26,6 +23,8 @@ jobs:
           persist-credentials: false
 
       - name: Set up .NET 10
+        env:
+          DOTNET_INSTALL_DIR: ${{ runner.temp }}/dotnet
         uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6
         with:
           dotnet-version: 10.0.x

@@ -1,0 +1,3 @@
+self-hosted-runner:
+  labels:
+    - vf-public-windows-x64-stow
